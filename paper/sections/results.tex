@@ -12,7 +12,7 @@ question P02 (Policy Priorities), utilizing the Sabiazinho-4 model.
     \label{tab:resultados_prompts}
     \begin{tabular}{@{}llcc@{}}
         \toprule
-        \textbf{Scenario} & \textbf{Applied Technique} & \textbf{JSD} & \textbf{$\Delta$JSD} \\
+        \textbf{Scenario} & \textbf{Applied Technique} & \textbf{JSD} & $\mathbf{\Delta}$\textbf{JSD} \\
         \midrule
         \textit{Baseline} & Raw \textit{prompt} (13 attributes) & 0.525 & --- \\
         Scenario 1 & Feature selection (7 attr.) & 0.366 & $-0.159$ \\
@@ -25,7 +25,7 @@ question P02 (Policy Priorities), utilizing the Sabiazinho-4 model.
 
 We observed an overall reduction of 77\% in JSD between the
 \textit{baseline} ($0.525$) and the best experimental scenario ($0.121$), as
-illustrated in Figure~\ref{fig:evolucao_jsd}. Feature selection (Scenario~1)
+illustrated in Fig.~\ref{fig:evolucao_jsd}. Feature selection (Scenario~1)
 produced an immediate and substantial improvement ($\Delta\text{JSD} = -0.159$),
 indicating that eliminating informational noise helps the model anchor its
 decisions on the most decisive variables. Natural prose reformatting
@@ -104,7 +104,7 @@ The aggregated comparative analysis reveals that Sabiazinho-4 achieved
 the best average distributional adherence ($\overline{\text{JSD}} = 0.4404$),
 followed by Sabiá-4 ($\overline{\text{JSD}} = 0.5697$),
 LLaMA~3.2~3B ($\overline{\text{JSD}} = 0.6298$), and
-GPT-5-mini ($\overline{\text{JSD}} = 0.6785$).
+GPT-5-mini ($\overline{\text{JSD}} = 0.6785$). Note that Phase~2 (Table~\ref{tab:resultados_modelos}) was evaluated under Scenario~3 (zero-shot CoT without task-specific few-shot exemplars) to ensure an unbiased cross-question comparison across P02, P03, and P04, which explains the higher JSD for Sabiazinho-4 on P02 ($0.5664$) compared to its calibrated Scenario~4 result in Table~\ref{tab:resultados_prompts} ($0.121$).
 
 Analyzing results across individual questions (Table~\ref{tab:resultados_modelos}) demonstrates
 that simulation accuracy is strongly conditioned by thematic domain characteristics.
@@ -115,7 +115,7 @@ global baselines failed substantially ($\text{JSD} = 0.8263$ for GPT-5-mini and
 $0.8100$ for LLaMA~3.2~3B) due to acute social desirability bias. On the other hand,
 Questions P02 and P03 (Policy Priorities and Fake News) showed moderate dispersion
 across all models ($\text{JSD}$ between $0.48$ and $0.72$), reflecting their larger
-combinatorial choice spaces (14 and 8 alternatives) and underlying socioeconomic
+combinatorial choice spaces (14 and 8 total categories) and underlying socioeconomic
 complexity.
 
 Regarding cross-consistency across questions and models, Sabiazinho-4

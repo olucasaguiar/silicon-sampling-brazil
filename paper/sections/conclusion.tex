@@ -22,6 +22,8 @@ consolidating the external validity of silicon sampling warrants replicating
 this evaluative pipeline across broader thematic domains and longitudinal
 polling cycles.
 
+From a computational standpoint, executing 2,000 personas across five stochastic runs requires 10,000 inference calls per question. While Scenarios~1 and~2 remain lightweight ($\sim$150 input and $<$20 output tokens per call), Scenarios~3 and~4 increase token overhead by roughly $2.5\times$--$3.5\times$ due to CoT reasoning and in-context turns. Scaling to larger synthetic populations can be mitigated via batch inference, semantic caching of shared system prompts, and compact local models such as LLaMA~3.2~3B.
+
 Promising avenues for future research involve deploying Retrieval-Augmented
 Generation (RAG) to dynamically inject real-time regional context and exploring
 supervised fine-tuning of open-weight architectures on authentic citizen

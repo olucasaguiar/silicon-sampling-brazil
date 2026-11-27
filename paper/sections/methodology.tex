@@ -7,14 +7,12 @@
 \end{figure}
 
 We structured the experimental investigation into two sequential and
-complementary phases. Phase~1 evaluated the cumulative impact of four
+complementary phases, as illustrated in Fig.~\ref{fig:pipeline}. Phase~1 evaluated the cumulative impact of four
 prompt engineering strategies on distributional convergence, using a single
 high-cardinality anchor question (P02) to isolate prompting effects.
-Building upon the optimal prompt configuration identified in the first stage,
-Phase~2 conducted an architectural benchmark comparing Brazilian
+Phase~2 conducted an architectural benchmark under Scenario~3 (zero-shot CoT without task-specific few-shot exemplars) comparing Brazilian
 Portuguese-centric models against general-purpose global baselines across three
-distinct thematic dimensions (P02, P03, and P04) to assess sociocultural fidelity
-and generalization. The subsequent subsections detail the empirical reference
+distinct thematic dimensions (P02, P03, and P04) to ensure an unbiased cross-question comparison without introducing P02-specific anchoring bias. The subsequent subsections detail the empirical reference
 data, the synthetic population generation, the evaluated architectures, and
 the experimental prompt scenarios.
 
@@ -32,12 +30,14 @@ allocation based on official census indicators (margin of error of $\pm 2\%$ at 
 From the survey questionnaire, we selected three evaluative attitudinal
 questions for comparative evaluation: P02 (Policy Priorities: ``Which of
 these proposals do you think should be the priority of a politician?'',
-featuring 12 substantive response alternatives); P03 (Fake News
+featuring 12 substantive response alternatives (14 total categories including
+``don't know'' and ``no answer'')); P03 (Fake News
 Countermeasures: ``Which of these options do you believe could contribute to
-combating the spread of fake news?'', with 6 substantive alternatives on regulatory and
-institutional interventions); and P04 (Political Participation: ``Would you
-say that you have a strong desire, some desire, or no desire to participate in
-the political life of your city?'', offering 3 substantive alternatives measuring local civic
+combating the spread of fake news?'', with 6 substantive alternatives (8 total
+categories) on regulatory and institutional interventions); and P04 (Political
+Participation: ``Would you say that you have a strong desire, some desire, or
+no desire to participate in the political life of your city?'', offering 3
+substantive alternatives (5 total categories) measuring local civic
 engagement).
 
 Our selection includes all evaluative attitudinal items from the instrument,
@@ -61,7 +61,7 @@ spanning demographic, economic, and social dimensions, parameterized from the
 region, zone, and religion), Continuous PNAD 2024~\cite{ibge_pnadc} (education,
 employment, and \textit{per capita} income), the National Health Survey (PNS
 2019)~\cite{ibge_pns_2019}, Civil Registry~\cite{ibge_registro_civil}, and
-IPCA inflation indicators~\cite{ibge_ipca}.
+IPCA inflation indicators~\cite{ibge_ipca}. Because the official IBGE tables retrieved via SIDRA are published as separate aggregate distributions (national level for demographic, economic, health, and civil attributes, and macro-regional level for geography), each persona was synthesized via independent weighted probabilistic sampling across these marginal distributions, paired with the current monthly IPCA inflation rate. While this preserves marginal population representativeness and full reproducibility without restricted microdata access, modeling joint cross-attribute dependencies (e.g., via iterative proportional fitting or hierarchical conditional sampling) remains an important extension.
 
 Grounding the synthetic population directly in official IBGE microdata
 guarantees reproducible probabilistic sampling across Brazilian federative units
@@ -96,7 +96,7 @@ Portuguese language and Brazilian sociocultural context could reproduce local
 public opinion with higher fidelity. We selected GPT-5-mini as a
 global baseline in the equivalent cost-performance tier, consistent with
 the technical benchmark released by Maritaca AI for the Sabiá
-architecture~\cite{abonizio_sabia-3_2024}.
+architecture~\cite{abonizio_sabia-3_2024}. Additionally, LLaMA~3.2~3B was included as a compact, open-weight local baseline to evaluate whether lightweight self-hosted architectures can approximate empirical distributions without relying on proprietary APIs.
 
 \subsection{Experimental Prompt Engineering Strategies}
 \label{subsec:cenarios}
@@ -131,7 +131,7 @@ chosen alternative:
 \end{quote}
 
 We set the temperature to 0.7 and \texttt{max\_tokens} to
-100, enforcing structured schema output (\texttt{response\_format}) to
+100, enforcing a structured schema output (\texttt{response\_format}) to
 ensure automated extraction.
 
 \subsubsection{Scenario 2: Natural Prose Biographical Representation}
@@ -207,8 +207,5 @@ To evaluate distributional convergence between simulated distributions ($P$)
 and empirical CESOP targets ($Q$), response category counts were normalized to
 unit sum ($\sum p_i = \sum q_i = 1$) and evaluated using base-2 Jensen-Shannon
 Divergence (JSD)~\cite{lin_divergence_1991}. Bounded within $[0, 1]$ bit,
-$\text{JSD} = 0$ denotes identical distributions. In line with computational
-social simulation standards~\cite{miranda_simulating_2025}, we adopt $\text{JSD}
-< 0.15$ as the threshold indicating close distributional convergence, whereas
-values exceeding $0.50$ indicate severe empirical divergence.
+$\text{JSD} = 0$ denotes identical distributions. In line with computational social simulation benchmarks~\cite{miranda_simulating_2025}, we adopt $\text{JSD} < 0.15$ as the convergence threshold, as values below this bound on the $[0, 1]$ bit scale correspond to high probability mass overlap ($>85\%$ distributional similarity) and minimal information loss relative to survey sampling error, whereas values exceeding $0.50$ indicate severe empirical divergence.
 
